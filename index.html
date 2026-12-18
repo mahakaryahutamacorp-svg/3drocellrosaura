@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Pratinjau tiga dimensi tata ruang Rosaura Skin Clinic. Putar dan perbesar model. Rocell Gadget segera hadir."
+    />
+    <meta name="theme-color" content="#f6f1e8" />
+    <title>Rosaura Skin Clinic — Pratinjau ruang</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-state="loading" data-view="oblique">
+    <a class="skip" href="#tampilan">Langsung ke kendali tampilan</a>
+    <header class="topbar">
+      <div class="brand">
+        <p class="eyebrow">Pratinjau ruang</p>
+        <h1>Rosaura Skin Clinic</h1>
+      </div>
+      <p class="date">7 Nov 2026</p>
+    </header>
+    <main>
+      <section class="stage" id="panggung" aria-busy="true">
+        <canvas
+          id="viewport"
+          aria-label="Model tiga dimensi Rosaura Skin Clinic. Seret atau geser untuk memutar. Gulir atau cubit untuk memperbesar."
+        ></canvas>
+        <div class="overlay" id="overlay" role="status" aria-live="polite">
+          <div class="overlay-card">
+            <p class="overlay-kicker" id="overlay-kicker">Memuat</p>
+            <p class="overlay-title" id="overlay-title">Menyiapkan ruang…</p>
+            <div class="bar" id="bar-wrap" aria-hidden="true"><span id="bar"></span></div>
+            <p class="overlay-percent" id="overlay-percent">0%</p>
+            <button type="button" id="retry" hidden>Muat ulang</button>
+          </div>
+        </div>
+      </section>
+      <aside class="panel" id="tampilan">
+        <p class="lead">
+          Tata letak klinik pada model terbaru. Lobi, ruang konsultasi, dan ruang treatment
+          mengikuti susunan berkas 7 November 2026.
+        </p>
+        <div class="views" role="group" aria-label="Kendali tampilan">
+          <button type="button" id="reset">Atur ulang <kbd>R</kbd></button>
+          <button type="button" id="oblique" aria-pressed="true">Miring <kbd>M</kbd></button>
+          <button type="button" id="top" aria-pressed="false">Atas <kbd>T</kbd></button>
+        </div>
+        <p class="hint" id="hint"></p>
+        <details class="more" id="more">
+          <summary>Tentang model</summary>
+          <div class="more-body">
+            <section>
+              <h2>Cara melihat</h2>
+              <ul>
+                <li id="hint-pointer"></li>
+                <li>Panah memutar. <kbd>+</kbd> dan <kbd>−</kbd> memperbesar.</li>
+                <li><kbd>R</kbd> atau <kbd>M</kbd> mengembalikan pandangan miring. <kbd>T</kbd> melihat dari atas.</li>
+              </ul>
+            </section>
+            <section>
+              <h2>Ruang pada model</h2>
+              <ul class="rooms">
+                <li>
+                  <strong>Lobi</strong>
+                  <span>Penerimaan, meja, dan tempat duduk</span>
+                </li>
+                <li>
+                  <strong>Konsultasi</strong>
+                  <span>Di belakang dinding logo</span>
+                </li>
+                <li>
+                  <strong>Treatment</strong>
+                  <span>Di kanan lobi, sampai tepi belakang konsultasi</span>
+                </li>
+              </ul>
+            </section>
+            <section class="soon" aria-label="Rocell Gadget">
+              <p class="soon-kicker">Segera hadir</p>
+              <h2>Rocell Gadget</h2>
+              <p>Model tiga dimensi belum tersedia.</p>
+            </section>
+            <p class="scope">
+              Halaman ini untuk melihat model: putar, perbesar, dan kembalikan tampilan.
+            </p>
+          </div>
+        </details>
+      </aside>
+    </main>
+    <p id="announcer" class="visually-hidden" aria-live="polite"></p>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
