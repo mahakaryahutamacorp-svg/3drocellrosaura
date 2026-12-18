@@ -5,6 +5,7 @@ import {
   Clock,
   Color,
   DirectionalLight,
+  Group,
   HemisphereLight,
   Mesh,
   MeshStandardMaterial,
@@ -34,6 +35,7 @@ import { createInterior } from "./interior";
 import {
   collectBlockers,
   collectFloors,
+  openCorridorConnection,
   moveAvatar,
   SPAWN,
   SURFACE_Y,
@@ -673,7 +675,12 @@ export function createViewer(canvas: HTMLCanvasElement, handlers: ViewerHandlers
 
       applyCatalog(gltf.scene, marble, unmatched);
       const dressing = createInterior();
-      scene.add(dressing);
+      const passage = new Group();
+      const keptWall = openCorridorConnection(gltf.scene);
+      if (keptWall) {
+        passage.add(keptWall);
+      }
+      scene.add(dressing, passage);
       for (const spot of [
         [-3.4, 1.5, 0.2],
         [3.6, 1.7, -7.2],
@@ -684,7 +691,7 @@ export function createViewer(canvas: HTMLCanvasElement, handlers: ViewerHandlers
         scene.add(lamp);
       }
       floors = collectFloors(gltf.scene);
-      blockers = [...collectBlockers(gltf.scene), ...collectBlockers(dressing)];
+      blockers = [...collectBlockers(gltf.scene), ...collectBlockers(dressing), ...collectBlockers(passage)];
       avatar = createAvatar(prefersReducedMotion());
       scene.add(avatar.root);
       placeAvatar(SPAWN.x, SPAWN.z, SPAWN.yaw);

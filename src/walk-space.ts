@@ -1,4 +1,4 @@
-import { Box3, Mesh, Object3D } from "three";
+import { Box3, BoxGeometry, Mesh, Object3D } from "three";
 
 export interface Rect {
   minX: number;
@@ -34,6 +34,57 @@ function skipAsBlocker(name: string, box: Box3): boolean {
     return true;
   }
   return false;
+}
+
+const HIDDEN_PASSAGE_CAPS = new Set([
+  "ext_corridor_side_n",
+  "ext_corridor_end_n",
+  "ext_corridor_end_p",
+]);
+
+/**
+ * The side corridor meets the rear corridor behind the logo, but two leftover
+ * pieces close that turn: the extension's north end wall, and the lobby back
+ * wall where it continues past the lettering into the corridor. The lettering
+ * wall stays. Only the corridor portion is opened.
+ */
+export function openCorridorConnection(root: Object3D): Mesh | null {
+  const found: { wall: Mesh | null } = { wall: null };
+  root.updateMatrixWorld(true);
+  root.traverse((object) => {
+    const mesh = object as Mesh;
+    if (!mesh.isMesh) {
+      return;
+    }
+    if (HIDDEN_PASSAGE_CAPS.has(mesh.name)) {
+      mesh.visible = false;
+    }
+    if (mesh.name === "wall_back") {
+      found.wall = mesh;
+    }
+  });
+  const backWall = found.wall;
+  if (!backWall) {
+    return null;
+  }
+  const bounds = new Box3().setFromObject(backWall);
+  backWall.visible = false;
+  const openingStart = -2.08;
+  const width = openingStart - bounds.min.x;
+  const height = bounds.max.y - bounds.min.y;
+  const depth = bounds.max.z - bounds.min.z;
+  const sourceMaterial = Array.isArray(backWall.material) ? backWall.material[0] : backWall.material;
+  const material = sourceMaterial.clone();
+  const kept = new Mesh(new BoxGeometry(width, height, depth), material);
+  kept.name = "wall_back_kept";
+  kept.position.set(
+    (bounds.min.x + openingStart) / 2,
+    (bounds.min.y + bounds.max.y) / 2,
+    (bounds.min.z + bounds.max.z) / 2,
+  );
+  kept.castShadow = true;
+  kept.receiveShadow = true;
+  return kept;
 }
 
 export function collectFloors(root: Object3D): Rect[] {

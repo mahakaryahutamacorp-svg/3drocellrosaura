@@ -67,28 +67,28 @@ export function createInterior(): Group {
   addBox(group, "prop_treatment_cabinet", 0.55, 1.35, 1.35, 7.05, SURFACE + 0.675, -12.0, ivory);
   addBox(group, "prop_treatment_cabinet_trim", 0.58, 0.04, 1.38, 7.05, SURFACE + 1.36, -12.0, gold);
 
-  addBox(group, "prop_device_base", 0.55, 0.9, 0.42, 6.55, SURFACE + 0.45, -3.05, taupe);
-  addBox(group, "prop_device_screen", 0.42, 0.32, 0.04, 6.55, SURFACE + 1.15, -3.05, ink);
-  addBox(group, "prop_device_ring", 0.5, 0.03, 0.46, 6.55, SURFACE + 0.96, -3.05, gold);
+  addBox(group, "prop_device_base", 0.55, 0.9, 0.42, 6.85, SURFACE + 0.45, -2.7, taupe);
+  addBox(group, "prop_device_screen", 0.42, 0.32, 0.04, 6.85, SURFACE + 1.15, -2.7, ink);
+  addBox(group, "prop_device_ring", 0.5, 0.03, 0.46, 6.85, SURFACE + 0.96, -2.7, gold);
 
-  addBox(group, "prop_trolley", 0.7, 0.08, 0.46, 6.0, SURFACE + 0.78, -7.65, stone);
-  addBox(group, "prop_trolley_lower", 0.7, 0.05, 0.46, 6.0, SURFACE + 0.38, -7.65, ivory);
-  addBox(group, "prop_trolley_leg", 0.06, 0.78, 0.06, 5.72, SURFACE + 0.39, -7.46, gold);
-  addBox(group, "prop_trolley_leg_b", 0.06, 0.78, 0.06, 6.28, SURFACE + 0.39, -7.46, gold);
-  addBox(group, "prop_trolley_leg_c", 0.06, 0.78, 0.06, 5.72, SURFACE + 0.39, -7.84, gold);
-  addBox(group, "prop_trolley_leg_d", 0.06, 0.78, 0.06, 6.28, SURFACE + 0.39, -7.84, gold);
+  addBox(group, "prop_trolley", 0.7, 0.08, 0.46, 6.55, SURFACE + 0.78, -7.2, stone);
+  addBox(group, "prop_trolley_lower", 0.7, 0.05, 0.46, 6.55, SURFACE + 0.38, -7.2, ivory);
+  addBox(group, "prop_trolley_leg", 0.06, 0.78, 0.06, 6.27, SURFACE + 0.39, -7.02, gold);
+  addBox(group, "prop_trolley_leg_b", 0.06, 0.78, 0.06, 6.83, SURFACE + 0.39, -7.02, gold);
+  addBox(group, "prop_trolley_leg_c", 0.06, 0.78, 0.06, 6.27, SURFACE + 0.39, -7.38, gold);
+  addBox(group, "prop_trolley_leg_d", 0.06, 0.78, 0.06, 6.83, SURFACE + 0.39, -7.38, gold);
 
   const lamp = new Group();
   lamp.name = "prop_treatment_lamp";
   const pole = new Mesh(new CylinderGeometry(0.035, 0.045, 1.35, 10), gold);
   pole.name = "prop_treatment_lamp";
-  pole.position.set(5.35, SURFACE + 0.68, -11.85);
+  pole.position.set(6.85, SURFACE + 0.68, -11.2);
   pole.castShadow = true;
-  const arm = new Mesh(new CylinderGeometry(0.02, 0.02, 0.7, 8), gold);
-  arm.rotation.z = Math.PI / 2;
-  arm.position.set(5.05, SURFACE + 1.32, -11.85);
+  const arm = new Mesh(new CylinderGeometry(0.02, 0.02, 0.9, 8), gold);
+  arm.rotation.z = Math.PI / 2.4;
+  arm.position.set(6.45, SURFACE + 1.28, -11.2);
   const head = new Mesh(new CylinderGeometry(0.12, 0.16, 0.08, 12), warmGlow);
-  head.position.set(4.72, SURFACE + 1.28, -11.85);
+  head.position.set(6.05, SURFACE + 1.2, -11.05);
   head.castShadow = true;
   lamp.add(pole, arm, head);
   group.add(lamp);

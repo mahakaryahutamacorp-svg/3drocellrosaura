@@ -32,7 +32,7 @@ Hasil build ada di folder `dist/`. Sajikan folder itu dengan server statis. Memb
 - Tombol Jelajah menempatkan kamera di belakang avatar.
 - Di komputer, tombol W, A, S, dan D, atau tombol panah, menggerakkan avatar.
 - Di layar sentuh, geser kenop di kiri bawah untuk berjalan.
-- Avatar dapat melewati pintu dan tidak menembus dinding atau perabot besar.
+- Avatar dapat melewati pintu dan koridor di belakang tulisan Rosaura, lalu masuk ke ruang konsultasi dan ruang treatment. Dinding huruf logo tetap tertutup.
 - Tombol Miring dan Atas menampilkan seluruh ruangan. Tombol Atur ulang mengembalikan avatar ke lobi.
 
 Jika sistem meminta gerakan dikurangi, perpindahan kamera langsung tanpa animasi dan redaman orbit dimatikan.
