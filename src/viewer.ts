@@ -1,7 +1,8 @@
 import {
-  ACESFilmicToneMapping,
+  NeutralToneMapping,
   AmbientLight,
   Box3,
+  Color,
   DirectionalLight,
   HemisphereLight,
   Mesh,
@@ -15,6 +16,7 @@ import {
   Scene,
   Spherical,
   SRGBColorSpace,
+  Texture,
   TextureLoader,
   Vector3,
   WebGLRenderer,
@@ -44,6 +46,37 @@ interface Shot {
 
 const MODEL_URL = `${import.meta.env.BASE_URL}models/rosaura-live-latest-grey-20261107.glb`;
 const MARBLE_URL = `${import.meta.env.BASE_URL}models/textures/marble_vein_v02.png`;
+
+function emphasizeMarbleVeins(texture: Texture): void {
+  const image = texture.image as CanvasImageSource & { width?: number; height?: number };
+  const width = image.width ?? 0;
+  const height = image.height ?? 0;
+  if (!width || !height) {
+    return;
+  }
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  const context = canvas.getContext("2d", { willReadFrequently: true });
+  if (!context) {
+    return;
+  }
+  context.drawImage(image, 0, 0);
+  const pixels = context.getImageData(0, 0, width, height);
+  const data = pixels.data;
+  const pivot = 0.9;
+  const gain = 1.7;
+  for (let index = 0; index < data.length; index += 4) {
+    for (let channel = 0; channel < 3; channel += 1) {
+      const value = data[index + channel] / 255;
+      const shaped = pivot + (value - pivot) * gain;
+      data[index + channel] = Math.round(Math.min(1, Math.max(0, shaped)) * 255);
+    }
+  }
+  context.putImageData(pixels, 0, 0);
+  texture.image = canvas;
+  texture.needsUpdate = true;
+}
 
 function prefersReducedMotion(): boolean {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -166,7 +199,7 @@ export function createViewer(canvas: HTMLCanvasElement, handlers: ViewerHandlers
     renderer = new WebGLRenderer({
       canvas,
       antialias: true,
-      alpha: true,
+      alpha: false,
       powerPreference: "high-performance",
     });
   } catch {
@@ -175,14 +208,17 @@ export function createViewer(canvas: HTMLCanvasElement, handlers: ViewerHandlers
   }
 
   renderer.outputColorSpace = SRGBColorSpace;
-  renderer.toneMapping = ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 0.8;
-  renderer.setClearColor(0x000000, 0);
+  renderer.toneMapping = NeutralToneMapping;
+  renderer.toneMappingExposure = 1.02;
+  const backdrop = new Color(0xc4b29d);
+  renderer.setClearColor(backdrop, 1);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = PCFSoftShadowMap;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 
   const scene = new Scene();
+  scene.background = backdrop;
+  scene.environmentIntensity = 0.2;
   const camera = new PerspectiveCamera(38, 1, 0.08, 250);
   const controls = new OrbitControls(camera, canvas);
   controls.enableDamping = !prefersReducedMotion();
@@ -205,16 +241,16 @@ export function createViewer(canvas: HTMLCanvasElement, handlers: ViewerHandlers
     TWO: TOUCH.DOLLY_PAN,
   };
 
-  const hemi = new HemisphereLight(0xfff6e8, 0xcbb89f, 0.46);
-  const ambient = new AmbientLight(0xfff8f0, 0.1);
-  const key = new DirectionalLight(0xfff1dc, 1.25);
+  const hemi = new HemisphereLight(0xfff6ea, 0x8a6244, 0.26);
+  const ambient = new AmbientLight(0xfff4e8, 0.035);
+  const key = new DirectionalLight(0xfff3e6, 2.15);
   key.castShadow = true;
   const shadowSize = Math.min(window.innerWidth, window.innerHeight) < 760 ? 1024 : 2048;
   key.shadow.mapSize.set(shadowSize, shadowSize);
-  key.shadow.bias = -0.00025;
-  key.shadow.normalBias = 0.02;
-  key.shadow.radius = 3;
-  const fill = new DirectionalLight(0xe7eef6, 0.22);
+  key.shadow.bias = -0.00035;
+  key.shadow.normalBias = 0.028;
+  key.shadow.radius = 1.6;
+  const fill = new DirectionalLight(0xf0e4d2, 0.34);
   scene.add(hemi, ambient, key, key.target, fill);
 
   const pmrem = new PMREMGenerator(renderer);
@@ -495,6 +531,7 @@ export function createViewer(canvas: HTMLCanvasElement, handlers: ViewerHandlers
       URL.revokeObjectURL(blobUrl);
       marble.colorSpace = SRGBColorSpace;
       marble.flipY = false;
+      emphasizeMarbleVeins(marble);
       marble.wrapS = RepeatWrapping;
       marble.wrapT = RepeatWrapping;
       marble.anisotropy = renderer.capabilities.getMaxAnisotropy();

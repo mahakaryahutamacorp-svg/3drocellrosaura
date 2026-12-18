@@ -110,8 +110,7 @@ main {
 .stage {
   position: relative;
   min-height: 0;
-  background:
-    radial-gradient(90% 80% at 50% 12%, #fbf7f1 0%, #e9e1d4 62%, #ddd2c3 100%);
+  background: #c4b29d;
 }
 
 .stage canvas {
@@ -313,23 +312,6 @@ li + li {
 .scope {
   margin: 0;
   font-size: 0.95rem;
-}
-
-kbd {
-  font-family: inherit;
-  font-size: 0.78em;
-  font-weight: 600;
-}
-
-.views kbd {
-  margin-left: 4px;
-  opacity: 0.72;
-}
-
-@media (max-width: 959px) {
-  .views kbd {
-    display: none;
-  }
 }
 
 .visually-hidden {

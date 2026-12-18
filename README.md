@@ -32,9 +32,9 @@ Hasil build ada di folder `dist/`. Sajikan folder itu dengan server statis. Memb
 - Seret, atau satu jari, memutar model.
 - Gulir, atau cubitan, memperbesar.
 - Klik kanan, atau dua jari, menggeser tampilan.
-- **Atur ulang** / `R` dan **Miring** / `M` kembali ke pandangan miring.
-- **Atas** / `T` melihat denah dari atas.
-- Tombol panah memutar. `+` dan `−` memperbesar.
+- Tombol Atur ulang dan Miring kembali ke pandangan miring.
+- Tombol Atas melihat denah dari atas.
+- Pada papan ketik, tombol panah memutar tampilan. Tombol plus memperbesar, dan tombol minus memperkecil.
 
 Jika sistem meminta gerakan dikurangi, perpindahan kamera langsung tanpa animasi dan redaman orbit dimatikan.
 
