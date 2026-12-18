@@ -1,0 +1,1756 @@
+{
+  "model": "rosaura-live-latest-grey-20261107.glb",
+  "marbleTexture": "marble_vein_v02.png",
+  "anchors": [
+    "anchor_doorway_center",
+    "anchor_logo_behind",
+    "anchor_stub_open_end",
+    "anchor_treatment_door",
+    "anchor_treatment_entrance_outer",
+    "anchor_treatment_rear_center"
+  ],
+  "meshes": {
+    "treatment_floor": {
+      "source": "treatment",
+      "material": "floor",
+      "color": [
+        0.886275,
+        0.870588,
+        0.839216
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.55,
+      "map": null
+    },
+    "treatment_wall_west_n": {
+      "source": "treatment",
+      "material": "cream",
+      "color": [
+        0.972549,
+        0.956863,
+        0.92549
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.72,
+      "map": null
+    },
+    "treatment_wall_west_p": {
+      "source": "treatment",
+      "material": "cream",
+      "color": [
+        0.972549,
+        0.956863,
+        0.92549
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.72,
+      "map": null
+    },
+    "treatment_door_lintel": {
+      "source": "treatment",
+      "material": "cream",
+      "color": [
+        0.972549,
+        0.956863,
+        0.92549
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.72,
+      "map": null
+    },
+    "treatment_door_trim_l": {
+      "source": "treatment",
+      "material": "gold",
+      "color": [
+        0.776471,
+        0.65098,
+        0.392157
+      ],
+      "opacity": 1.0,
+      "metalness": 0.85,
+      "roughness": 0.28,
+      "map": null
+    },
+    "treatment_door_trim_r": {
+      "source": "treatment",
+      "material": "gold",
+      "color": [
+        0.776471,
+        0.65098,
+        0.392157
+      ],
+      "opacity": 1.0,
+      "metalness": 0.85,
+      "roughness": 0.28,
+      "map": null
+    },
+    "treatment_wall_east": {
+      "source": "treatment",
+      "material": "cream",
+      "color": [
+        0.972549,
+        0.956863,
+        0.92549
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.72,
+      "map": null
+    },
+    "treatment_wall_south": {
+      "source": "treatment",
+      "material": "cream",
+      "color": [
+        0.972549,
+        0.956863,
+        0.92549
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.72,
+      "map": null
+    },
+    "treatment_wall_north": {
+      "source": "treatment",
+      "material": "cream",
+      "color": [
+        0.972549,
+        0.956863,
+        0.92549
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.72,
+      "map": null
+    },
+    "treatment_led": {
+      "source": "treatment",
+      "material": "led",
+      "color": [
+        1.0,
+        0.956863,
+        0.862745
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.3,
+      "map": null
+    },
+    "treatment_bed_0_base": {
+      "source": "treatment",
+      "material": "bed",
+      "color": [
+        0.54902,
+        0.568627,
+        0.588235
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.65,
+      "map": null
+    },
+    "treatment_bed_0_mattress": {
+      "source": "treatment",
+      "material": "sheet",
+      "color": [
+        0.705882,
+        0.72549,
+        0.745098
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.6,
+      "map": null
+    },
+    "treatment_bed_0_pillow": {
+      "source": "treatment",
+      "material": "sheet",
+      "color": [
+        0.705882,
+        0.72549,
+        0.745098
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.6,
+      "map": null
+    },
+    "treatment_stool_0_seat": {
+      "source": "treatment",
+      "material": "stool",
+      "color": [
+        0.823529,
+        0.823529,
+        0.831373
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.5,
+      "map": null
+    },
+    "treatment_stool_0_leg": {
+      "source": "treatment",
+      "material": "wood",
+      "color": [
+        0.627451,
+        0.470588,
+        0.313725
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.55,
+      "map": null
+    },
+    "treatment_bed_1_base": {
+      "source": "treatment",
+      "material": "bed",
+      "color": [
+        0.54902,
+        0.568627,
+        0.588235
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.65,
+      "map": null
+    },
+    "treatment_bed_1_mattress": {
+      "source": "treatment",
+      "material": "sheet",
+      "color": [
+        0.705882,
+        0.72549,
+        0.745098
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.6,
+      "map": null
+    },
+    "treatment_bed_1_pillow": {
+      "source": "treatment",
+      "material": "sheet",
+      "color": [
+        0.705882,
+        0.72549,
+        0.745098
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.6,
+      "map": null
+    },
+    "treatment_stool_1_seat": {
+      "source": "treatment",
+      "material": "stool",
+      "color": [
+        0.823529,
+        0.823529,
+        0.831373
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.5,
+      "map": null
+    },
+    "treatment_stool_1_leg": {
+      "source": "treatment",
+      "material": "wood",
+      "color": [
+        0.627451,
+        0.470588,
+        0.313725
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.55,
+      "map": null
+    },
+    "treatment_bed_2_base": {
+      "source": "treatment",
+      "material": "bed",
+      "color": [
+        0.54902,
+        0.568627,
+        0.588235
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.65,
+      "map": null
+    },
+    "treatment_bed_2_mattress": {
+      "source": "treatment",
+      "material": "sheet",
+      "color": [
+        0.705882,
+        0.72549,
+        0.745098
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.6,
+      "map": null
+    },
+    "treatment_bed_2_pillow": {
+      "source": "treatment",
+      "material": "sheet",
+      "color": [
+        0.705882,
+        0.72549,
+        0.745098
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.6,
+      "map": null
+    },
+    "treatment_stool_2_seat": {
+      "source": "treatment",
+      "material": "stool",
+      "color": [
+        0.823529,
+        0.823529,
+        0.831373
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.5,
+      "map": null
+    },
+    "treatment_stool_2_leg": {
+      "source": "treatment",
+      "material": "wood",
+      "color": [
+        0.627451,
+        0.470588,
+        0.313725
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.55,
+      "map": null
+    },
+    "anchor_treatment_door": {
+      "source": "treatment",
+      "material": "gold",
+      "color": [
+        0.776471,
+        0.65098,
+        0.392157
+      ],
+      "opacity": 1.0,
+      "metalness": 0.85,
+      "roughness": 0.28,
+      "map": null
+    },
+    "anchor_treatment_entrance_outer": {
+      "source": "treatment",
+      "material": "gold",
+      "color": [
+        0.776471,
+        0.65098,
+        0.392157
+      ],
+      "opacity": 1.0,
+      "metalness": 0.85,
+      "roughness": 0.28,
+      "map": null
+    },
+    "anchor_treatment_rear_center": {
+      "source": "treatment",
+      "material": "gold",
+      "color": [
+        0.776471,
+        0.65098,
+        0.392157
+      ],
+      "opacity": 1.0,
+      "metalness": 0.85,
+      "roughness": 0.28,
+      "map": null
+    },
+    "ext_corridor_floor_x": {
+      "source": "consult",
+      "material": "floor",
+      "color": [
+        0.886275,
+        0.870588,
+        0.839216
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.55,
+      "map": null
+    },
+    "ext_corridor_side_n": {
+      "source": "consult",
+      "material": "cream",
+      "color": [
+        0.972549,
+        0.956863,
+        0.92549
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.72,
+      "map": null
+    },
+    "ext_corridor_side_p": {
+      "source": "consult",
+      "material": "cream",
+      "color": [
+        0.972549,
+        0.956863,
+        0.92549
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.72,
+      "map": null
+    },
+    "ext_corridor_end_n": {
+      "source": "consult",
+      "material": "cream",
+      "color": [
+        0.972549,
+        0.956863,
+        0.92549
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.72,
+      "map": null
+    },
+    "ext_corridor_end_p": {
+      "source": "consult",
+      "material": "cream",
+      "color": [
+        0.972549,
+        0.956863,
+        0.92549
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.72,
+      "map": null
+    },
+    "label_treatment": {
+      "source": "consult",
+      "material": "label",
+      "color": [
+        0.831373,
+        0.686275,
+        0.333333
+      ],
+      "opacity": 1.0,
+      "metalness": 0.7,
+      "roughness": 0.3,
+      "map": null
+    },
+    "ext_corridor_floor_rear": {
+      "source": "consult",
+      "material": "floor",
+      "color": [
+        0.886275,
+        0.870588,
+        0.839216
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.55,
+      "map": null
+    },
+    "ext_corridor_rear_outer": {
+      "source": "consult",
+      "material": "cream",
+      "color": [
+        0.972549,
+        0.956863,
+        0.92549
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.72,
+      "map": null
+    },
+    "ext_corridor_rear_inner_p": {
+      "source": "consult",
+      "material": "cream",
+      "color": [
+        0.972549,
+        0.956863,
+        0.92549
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.72,
+      "map": null
+    },
+    "ext_corridor_rear_inner_n": {
+      "source": "consult",
+      "material": "cream",
+      "color": [
+        0.972549,
+        0.956863,
+        0.92549
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.72,
+      "map": null
+    },
+    "ext_consult_door_lintel": {
+      "source": "consult",
+      "material": "cream",
+      "color": [
+        0.972549,
+        0.956863,
+        0.92549
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.72,
+      "map": null
+    },
+    "ext_corridor_rear_end": {
+      "source": "consult",
+      "material": "cream",
+      "color": [
+        0.972549,
+        0.956863,
+        0.92549
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.72,
+      "map": null
+    },
+    "consult_floor": {
+      "source": "consult",
+      "material": "floor",
+      "color": [
+        0.886275,
+        0.870588,
+        0.839216
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.55,
+      "map": null
+    },
+    "consult_wall_west": {
+      "source": "consult",
+      "material": "white",
+      "color": [
+        0.988235,
+        0.988235,
+        0.980392
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.7,
+      "map": null
+    },
+    "consult_wall_south": {
+      "source": "consult",
+      "material": "white",
+      "color": [
+        0.988235,
+        0.988235,
+        0.980392
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.7,
+      "map": null
+    },
+    "consult_wall_north": {
+      "source": "consult",
+      "material": "white",
+      "color": [
+        0.988235,
+        0.988235,
+        0.980392
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.7,
+      "map": null
+    },
+    "consult_door_trim_l": {
+      "source": "consult",
+      "material": "gold",
+      "color": [
+        0.776471,
+        0.65098,
+        0.392157
+      ],
+      "opacity": 1.0,
+      "metalness": 0.85,
+      "roughness": 0.28,
+      "map": null
+    },
+    "consult_door_trim_r": {
+      "source": "consult",
+      "material": "gold",
+      "color": [
+        0.776471,
+        0.65098,
+        0.392157
+      ],
+      "opacity": 1.0,
+      "metalness": 0.85,
+      "roughness": 0.28,
+      "map": null
+    },
+    "consult_desk_top": {
+      "source": "consult",
+      "material": "desk",
+      "color": [
+        0.941176,
+        0.92549,
+        0.894118
+      ],
+      "opacity": 1.0,
+      "metalness": 0.02,
+      "roughness": 0.4,
+      "map": null
+    },
+    "consult_desk_leg_-1_-1": {
+      "source": "consult",
+      "material": "metal",
+      "color": [
+        0.705882,
+        0.72549,
+        0.745098
+      ],
+      "opacity": 1.0,
+      "metalness": 0.6,
+      "roughness": 0.35,
+      "map": null
+    },
+    "consult_desk_leg_-1_1": {
+      "source": "consult",
+      "material": "metal",
+      "color": [
+        0.705882,
+        0.72549,
+        0.745098
+      ],
+      "opacity": 1.0,
+      "metalness": 0.6,
+      "roughness": 0.35,
+      "map": null
+    },
+    "consult_desk_leg_1_-1": {
+      "source": "consult",
+      "material": "metal",
+      "color": [
+        0.705882,
+        0.72549,
+        0.745098
+      ],
+      "opacity": 1.0,
+      "metalness": 0.6,
+      "roughness": 0.35,
+      "map": null
+    },
+    "consult_desk_leg_1_1": {
+      "source": "consult",
+      "material": "metal",
+      "color": [
+        0.705882,
+        0.72549,
+        0.745098
+      ],
+      "opacity": 1.0,
+      "metalness": 0.6,
+      "roughness": 0.35,
+      "map": null
+    },
+    "consult_monitor_stand": {
+      "source": "consult",
+      "material": "metal",
+      "color": [
+        0.705882,
+        0.72549,
+        0.745098
+      ],
+      "opacity": 1.0,
+      "metalness": 0.6,
+      "roughness": 0.35,
+      "map": null
+    },
+    "consult_monitor_body": {
+      "source": "consult",
+      "material": "dark",
+      "color": [
+        0.176471,
+        0.176471,
+        0.188235
+      ],
+      "opacity": 1.0,
+      "metalness": 0.1,
+      "roughness": 0.5,
+      "map": null
+    },
+    "consult_monitor_screen": {
+      "source": "consult",
+      "material": "screen",
+      "color": [
+        0.117647,
+        0.12549,
+        0.141176
+      ],
+      "opacity": 1.0,
+      "metalness": 0.2,
+      "roughness": 0.35,
+      "map": null
+    },
+    "consult_staff_chair_seat": {
+      "source": "consult",
+      "material": "staff",
+      "color": [
+        0.960784,
+        0.960784,
+        0.960784
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.55,
+      "map": null
+    },
+    "consult_staff_chair_back": {
+      "source": "consult",
+      "material": "staff",
+      "color": [
+        0.960784,
+        0.960784,
+        0.960784
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.55,
+      "map": null
+    },
+    "consult_staff_chair_leg_-1_-1": {
+      "source": "consult",
+      "material": "metal",
+      "color": [
+        0.705882,
+        0.72549,
+        0.745098
+      ],
+      "opacity": 1.0,
+      "metalness": 0.6,
+      "roughness": 0.35,
+      "map": null
+    },
+    "consult_staff_chair_leg_-1_1": {
+      "source": "consult",
+      "material": "metal",
+      "color": [
+        0.705882,
+        0.72549,
+        0.745098
+      ],
+      "opacity": 1.0,
+      "metalness": 0.6,
+      "roughness": 0.35,
+      "map": null
+    },
+    "consult_staff_chair_leg_1_-1": {
+      "source": "consult",
+      "material": "metal",
+      "color": [
+        0.705882,
+        0.72549,
+        0.745098
+      ],
+      "opacity": 1.0,
+      "metalness": 0.6,
+      "roughness": 0.35,
+      "map": null
+    },
+    "consult_staff_chair_leg_1_1": {
+      "source": "consult",
+      "material": "metal",
+      "color": [
+        0.705882,
+        0.72549,
+        0.745098
+      ],
+      "opacity": 1.0,
+      "metalness": 0.6,
+      "roughness": 0.35,
+      "map": null
+    },
+    "consult_visitor_0_seat": {
+      "source": "consult",
+      "material": "chair",
+      "color": [
+        0.215686,
+        0.215686,
+        0.227451
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.65,
+      "map": null
+    },
+    "consult_visitor_0_back": {
+      "source": "consult",
+      "material": "chair",
+      "color": [
+        0.215686,
+        0.215686,
+        0.227451
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.65,
+      "map": null
+    },
+    "consult_visitor_0_leg_-1_-1": {
+      "source": "consult",
+      "material": "wood",
+      "color": [
+        0.745098,
+        0.627451,
+        0.470588
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.55,
+      "map": null
+    },
+    "consult_visitor_0_leg_-1_1": {
+      "source": "consult",
+      "material": "wood",
+      "color": [
+        0.745098,
+        0.627451,
+        0.470588
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.55,
+      "map": null
+    },
+    "consult_visitor_0_leg_1_-1": {
+      "source": "consult",
+      "material": "wood",
+      "color": [
+        0.745098,
+        0.627451,
+        0.470588
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.55,
+      "map": null
+    },
+    "consult_visitor_0_leg_1_1": {
+      "source": "consult",
+      "material": "wood",
+      "color": [
+        0.745098,
+        0.627451,
+        0.470588
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.55,
+      "map": null
+    },
+    "consult_visitor_1_seat": {
+      "source": "consult",
+      "material": "chair",
+      "color": [
+        0.215686,
+        0.215686,
+        0.227451
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.65,
+      "map": null
+    },
+    "consult_visitor_1_back": {
+      "source": "consult",
+      "material": "chair",
+      "color": [
+        0.215686,
+        0.215686,
+        0.227451
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.65,
+      "map": null
+    },
+    "consult_visitor_1_leg_-1_-1": {
+      "source": "consult",
+      "material": "wood",
+      "color": [
+        0.745098,
+        0.627451,
+        0.470588
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.55,
+      "map": null
+    },
+    "consult_visitor_1_leg_-1_1": {
+      "source": "consult",
+      "material": "wood",
+      "color": [
+        0.745098,
+        0.627451,
+        0.470588
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.55,
+      "map": null
+    },
+    "consult_visitor_1_leg_1_-1": {
+      "source": "consult",
+      "material": "wood",
+      "color": [
+        0.745098,
+        0.627451,
+        0.470588
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.55,
+      "map": null
+    },
+    "consult_visitor_1_leg_1_1": {
+      "source": "consult",
+      "material": "wood",
+      "color": [
+        0.745098,
+        0.627451,
+        0.470588
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.55,
+      "map": null
+    },
+    "label_konsultasi": {
+      "source": "consult",
+      "material": "label",
+      "color": [
+        0.831373,
+        0.686275,
+        0.333333
+      ],
+      "opacity": 1.0,
+      "metalness": 0.7,
+      "roughness": 0.3,
+      "map": null
+    },
+    "ext_led_corridor": {
+      "source": "consult",
+      "material": "led",
+      "color": [
+        1.0,
+        0.956863,
+        0.862745
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.3,
+      "map": null
+    },
+    "ext_led_consult": {
+      "source": "consult",
+      "material": "led",
+      "color": [
+        1.0,
+        0.956863,
+        0.862745
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.3,
+      "map": null
+    },
+    "anchor_doorway_center": {
+      "source": "consult",
+      "material": "gold",
+      "color": [
+        0.776471,
+        0.65098,
+        0.392157
+      ],
+      "opacity": 1.0,
+      "metalness": 0.85,
+      "roughness": 0.28,
+      "map": null
+    },
+    "anchor_stub_open_end": {
+      "source": "consult",
+      "material": "gold",
+      "color": [
+        0.776471,
+        0.65098,
+        0.392157
+      ],
+      "opacity": 1.0,
+      "metalness": 0.85,
+      "roughness": 0.28,
+      "map": null
+    },
+    "anchor_logo_behind": {
+      "source": "consult",
+      "material": "gold",
+      "color": [
+        0.776471,
+        0.65098,
+        0.392157
+      ],
+      "opacity": 1.0,
+      "metalness": 0.85,
+      "roughness": 0.28,
+      "map": null
+    },
+    "sofa_rear_back": {
+      "source": "reception",
+      "material": "sofa",
+      "color": [
+        0.470588,
+        0.486275,
+        0.501961
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.7,
+      "map": null
+    },
+    "floor": {
+      "source": "reception",
+      "material": "floor",
+      "color": [
+        0.886275,
+        0.870588,
+        0.839216
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.55,
+      "map": null
+    },
+    "wall_left": {
+      "source": "reception",
+      "material": "cream",
+      "color": [
+        0.972549,
+        0.956863,
+        0.92549
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.72,
+      "map": null
+    },
+    "wall_back": {
+      "source": "reception",
+      "material": "cream",
+      "color": [
+        0.972549,
+        0.956863,
+        0.92549
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.72,
+      "map": null
+    },
+    "wall_right_front": {
+      "source": "reception",
+      "material": "cream",
+      "color": [
+        0.972549,
+        0.956863,
+        0.92549
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.72,
+      "map": null
+    },
+    "wall_right_rear": {
+      "source": "reception",
+      "material": "cream",
+      "color": [
+        0.972549,
+        0.956863,
+        0.92549
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.72,
+      "map": null
+    },
+    "doorway_lintel": {
+      "source": "reception",
+      "material": "cream",
+      "color": [
+        0.972549,
+        0.956863,
+        0.92549
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.72,
+      "map": null
+    },
+    "doorway_trim_l": {
+      "source": "reception",
+      "material": "gold",
+      "color": [
+        0.776471,
+        0.65098,
+        0.392157
+      ],
+      "opacity": 1.0,
+      "metalness": 0.88,
+      "roughness": 0.26,
+      "map": null
+    },
+    "doorway_trim_r": {
+      "source": "reception",
+      "material": "gold",
+      "color": [
+        0.776471,
+        0.65098,
+        0.392157
+      ],
+      "opacity": 1.0,
+      "metalness": 0.88,
+      "roughness": 0.26,
+      "map": null
+    },
+    "treatment_corridor_floor": {
+      "source": "reception",
+      "material": "floor",
+      "color": [
+        0.886275,
+        0.870588,
+        0.839216
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.55,
+      "map": null
+    },
+    "treatment_corridor_side_n": {
+      "source": "reception",
+      "material": "cream",
+      "color": [
+        0.972549,
+        0.956863,
+        0.92549
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.72,
+      "map": null
+    },
+    "treatment_corridor_side_p": {
+      "source": "reception",
+      "material": "cream",
+      "color": [
+        0.972549,
+        0.956863,
+        0.92549
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.72,
+      "map": null
+    },
+    "desk_body": {
+      "source": "reception",
+      "material": "marble_pbr",
+      "color": [
+        0.003922,
+        0.003922,
+        0.003922
+      ],
+      "opacity": 0.003922,
+      "metalness": 0.04,
+      "roughness": 0.42,
+      "map": "marble"
+    },
+    "desk_plinth": {
+      "source": "reception",
+      "material": "gold",
+      "color": [
+        0.776471,
+        0.65098,
+        0.392157
+      ],
+      "opacity": 1.0,
+      "metalness": 0.88,
+      "roughness": 0.26,
+      "map": null
+    },
+    "desk_trim_gold": {
+      "source": "reception",
+      "material": "gold",
+      "color": [
+        0.776471,
+        0.65098,
+        0.392157
+      ],
+      "opacity": 1.0,
+      "metalness": 0.88,
+      "roughness": 0.26,
+      "map": null
+    },
+    "desk_top": {
+      "source": "reception",
+      "material": "counter",
+      "color": [
+        0.988235,
+        0.980392,
+        0.964706
+      ],
+      "opacity": 1.0,
+      "metalness": 0.02,
+      "roughness": 0.38,
+      "map": null
+    },
+    "logo_panel": {
+      "source": "reception",
+      "material": "logo_panel",
+      "color": [
+        1.0,
+        0.988235,
+        0.960784
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.32,
+      "map": null
+    },
+    "logo_frame_top": {
+      "source": "reception",
+      "material": "gold",
+      "color": [
+        0.776471,
+        0.65098,
+        0.392157
+      ],
+      "opacity": 1.0,
+      "metalness": 0.88,
+      "roughness": 0.26,
+      "map": null
+    },
+    "logo_frame_bot": {
+      "source": "reception",
+      "material": "gold",
+      "color": [
+        0.776471,
+        0.65098,
+        0.392157
+      ],
+      "opacity": 1.0,
+      "metalness": 0.88,
+      "roughness": 0.26,
+      "map": null
+    },
+    "logo_frame_l": {
+      "source": "reception",
+      "material": "gold",
+      "color": [
+        0.776471,
+        0.65098,
+        0.392157
+      ],
+      "opacity": 1.0,
+      "metalness": 0.88,
+      "roughness": 0.26,
+      "map": null
+    },
+    "logo_frame_r": {
+      "source": "reception",
+      "material": "gold",
+      "color": [
+        0.776471,
+        0.65098,
+        0.392157
+      ],
+      "opacity": 1.0,
+      "metalness": 0.88,
+      "roughness": 0.26,
+      "map": null
+    },
+    "text_rosaura": {
+      "source": "reception",
+      "material": "logo_gold",
+      "color": [
+        0.831373,
+        0.686275,
+        0.333333
+      ],
+      "opacity": 1.0,
+      "metalness": 0.92,
+      "roughness": 0.22,
+      "map": null
+    },
+    "text_skin_clinic": {
+      "source": "reception",
+      "material": "logo_gold",
+      "color": [
+        0.831373,
+        0.686275,
+        0.333333
+      ],
+      "opacity": 1.0,
+      "metalness": 0.92,
+      "roughness": 0.22,
+      "map": null
+    },
+    "slat_left_00": {
+      "source": "reception",
+      "material": "slat",
+      "color": [
+        0.431373,
+        0.345098,
+        0.266667
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.62,
+      "map": null
+    },
+    "slat_left_01": {
+      "source": "reception",
+      "material": "slat",
+      "color": [
+        0.431373,
+        0.345098,
+        0.266667
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.62,
+      "map": null
+    },
+    "slat_left_02": {
+      "source": "reception",
+      "material": "slat",
+      "color": [
+        0.431373,
+        0.345098,
+        0.266667
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.62,
+      "map": null
+    },
+    "slat_left_03": {
+      "source": "reception",
+      "material": "slat",
+      "color": [
+        0.431373,
+        0.345098,
+        0.266667
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.62,
+      "map": null
+    },
+    "slat_left_04": {
+      "source": "reception",
+      "material": "slat",
+      "color": [
+        0.431373,
+        0.345098,
+        0.266667
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.62,
+      "map": null
+    },
+    "slat_left_05": {
+      "source": "reception",
+      "material": "slat",
+      "color": [
+        0.431373,
+        0.345098,
+        0.266667
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.62,
+      "map": null
+    },
+    "slat_left_06": {
+      "source": "reception",
+      "material": "slat",
+      "color": [
+        0.431373,
+        0.345098,
+        0.266667
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.62,
+      "map": null
+    },
+    "slat_left_07": {
+      "source": "reception",
+      "material": "slat",
+      "color": [
+        0.431373,
+        0.345098,
+        0.266667
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.62,
+      "map": null
+    },
+    "slat_left_08": {
+      "source": "reception",
+      "material": "slat",
+      "color": [
+        0.431373,
+        0.345098,
+        0.266667
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.62,
+      "map": null
+    },
+    "slat_left_09": {
+      "source": "reception",
+      "material": "slat",
+      "color": [
+        0.431373,
+        0.345098,
+        0.266667
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.62,
+      "map": null
+    },
+    "slat_left_10": {
+      "source": "reception",
+      "material": "slat",
+      "color": [
+        0.431373,
+        0.345098,
+        0.266667
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.62,
+      "map": null
+    },
+    "slat_left_11": {
+      "source": "reception",
+      "material": "slat",
+      "color": [
+        0.431373,
+        0.345098,
+        0.266667
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.62,
+      "map": null
+    },
+    "slat_right_00": {
+      "source": "reception",
+      "material": "slat",
+      "color": [
+        0.431373,
+        0.345098,
+        0.266667
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.62,
+      "map": null
+    },
+    "slat_right_01": {
+      "source": "reception",
+      "material": "slat",
+      "color": [
+        0.431373,
+        0.345098,
+        0.266667
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.62,
+      "map": null
+    },
+    "slat_right_02": {
+      "source": "reception",
+      "material": "slat",
+      "color": [
+        0.431373,
+        0.345098,
+        0.266667
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.62,
+      "map": null
+    },
+    "slat_right_03": {
+      "source": "reception",
+      "material": "slat",
+      "color": [
+        0.431373,
+        0.345098,
+        0.266667
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.62,
+      "map": null
+    },
+    "slat_right_04": {
+      "source": "reception",
+      "material": "slat",
+      "color": [
+        0.431373,
+        0.345098,
+        0.266667
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.62,
+      "map": null
+    },
+    "slat_right_05": {
+      "source": "reception",
+      "material": "slat",
+      "color": [
+        0.431373,
+        0.345098,
+        0.266667
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.62,
+      "map": null
+    },
+    "slat_right_06": {
+      "source": "reception",
+      "material": "slat",
+      "color": [
+        0.431373,
+        0.345098,
+        0.266667
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.62,
+      "map": null
+    },
+    "slat_right_07": {
+      "source": "reception",
+      "material": "slat",
+      "color": [
+        0.431373,
+        0.345098,
+        0.266667
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.62,
+      "map": null
+    },
+    "slat_right_08": {
+      "source": "reception",
+      "material": "slat",
+      "color": [
+        0.431373,
+        0.345098,
+        0.266667
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.62,
+      "map": null
+    },
+    "slat_right_09": {
+      "source": "reception",
+      "material": "slat",
+      "color": [
+        0.431373,
+        0.345098,
+        0.266667
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.62,
+      "map": null
+    },
+    "sofa_front_base": {
+      "source": "reception",
+      "material": "sofa",
+      "color": [
+        0.470588,
+        0.486275,
+        0.501961
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.7,
+      "map": null
+    },
+    "sofa_front_seat": {
+      "source": "reception",
+      "material": "cushion",
+      "color": [
+        0.54902,
+        0.564706,
+        0.580392
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.65,
+      "map": null
+    },
+    "sofa_front_back": {
+      "source": "reception",
+      "material": "sofa",
+      "color": [
+        0.470588,
+        0.486275,
+        0.501961
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.7,
+      "map": null
+    },
+    "sofa_rear_base": {
+      "source": "reception",
+      "material": "sofa",
+      "color": [
+        0.470588,
+        0.486275,
+        0.501961
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.7,
+      "map": null
+    },
+    "sofa_rear_seat": {
+      "source": "reception",
+      "material": "cushion",
+      "color": [
+        0.54902,
+        0.564706,
+        0.580392
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.65,
+      "map": null
+    },
+    "coffee_table": {
+      "source": "reception",
+      "material": "table",
+      "color": [
+        0.980392,
+        0.972549,
+        0.956863
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.45,
+      "map": null
+    },
+    "led_back": {
+      "source": "reception",
+      "material": "led",
+      "color": [
+        1.0,
+        0.956863,
+        0.862745
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.3,
+      "map": null
+    },
+    "led_left": {
+      "source": "reception",
+      "material": "led",
+      "color": [
+        1.0,
+        0.956863,
+        0.862745
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.3,
+      "map": null
+    },
+    "led_right": {
+      "source": "reception",
+      "material": "led",
+      "color": [
+        1.0,
+        0.956863,
+        0.862745
+      ],
+      "opacity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.3,
+      "map": null
+    },
+    "base_trim_left": {
+      "source": "reception",
+      "material": "trim",
+      "color": [
+        0.705882,
+        0.588235,
+        0.372549
+      ],
+      "opacity": 1.0,
+      "metalness": 0.7,
+      "roughness": 0.35,
+      "map": null
+    },
+    "base_trim_back": {
+      "source": "reception",
+      "material": "trim",
+      "color": [
+        0.705882,
+        0.588235,
+        0.372549
+      ],
+      "opacity": 1.0,
+      "metalness": 0.7,
+      "roughness": 0.35,
+      "map": null
+    }
+  }
+}
