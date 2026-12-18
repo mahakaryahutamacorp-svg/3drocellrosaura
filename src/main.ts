@@ -236,4 +236,9 @@ obliqueButton?.addEventListener("click", () => viewer.setView("oblique"));
 topButton?.addEventListener("click", () => viewer.setView("top"));
 retry?.addEventListener("click", () => window.location.reload());
 
-window.addEventListener("pagehide", () => viewer.dispose());
+window.addEventListener("pagehide", (event) => {
+  if (event.persisted) {
+    return;
+  }
+  viewer.dispose();
+});
