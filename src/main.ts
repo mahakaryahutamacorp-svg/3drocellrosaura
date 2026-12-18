@@ -16,9 +16,13 @@ const barWrap = document.querySelector<HTMLElement>("#bar-wrap");
 const retry = document.querySelector<HTMLButtonElement>("#retry");
 const hint = document.querySelector<HTMLElement>("#hint");
 const hintPointer = document.querySelector<HTMLElement>("#hint-pointer");
+const walkButton = document.querySelector<HTMLButtonElement>("#walk");
 const obliqueButton = document.querySelector<HTMLButtonElement>("#oblique");
 const topButton = document.querySelector<HTMLButtonElement>("#top");
 const resetButton = document.querySelector<HTMLButtonElement>("#reset");
+const hintMove = document.querySelector<HTMLElement>("#hint-move");
+const joystick = document.querySelector<HTMLElement>("#joystick");
+const joystickKnob = document.querySelector<HTMLElement>("#joystick-knob");
 const announcer = document.querySelector<HTMLElement>("#announcer");
 const more = document.querySelector<HTMLDetailsElement>("#more");
 const canvas = document.querySelector<HTMLCanvasElement>("#viewport");
@@ -45,26 +49,32 @@ const failureCopy: Record<ViewerFailure, { kicker: string; title: string }> = {
   },
 };
 
-function pointerCopy(): { short: string; long: string } {
-  if (coarse.matches) {
-    return {
-      short: "Satu jari memutar. Cubit untuk memperbesar.",
-      long: "Satu jari memutar model. Cubit untuk memperbesar. Dua jari menggeser tampilan.",
-    };
-  }
-  return {
-    short: "Seret untuk memutar. Gulir untuk memperbesar.",
-    long: "Seret untuk memutar. Gulir untuk memperbesar. Klik kanan untuk menggeser tampilan.",
-  };
-}
-
 function paintHints(): void {
-  const copy = pointerCopy();
+  const walking = body.dataset.view === "walk";
+  if (coarse.matches) {
+    if (hint) {
+      hint.textContent = walking
+        ? "Geser kenop di kiri bawah untuk berjalan."
+        : "Seret untuk memutar. Cubit untuk memperbesar.";
+    }
+    if (hintMove) {
+      hintMove.textContent = "Geser kenop di kiri bawah layar untuk menggerakkan avatar di dalam klinik.";
+    }
+    if (hintPointer) {
+      hintPointer.textContent = "Seret untuk memutar model. Cubit dua jari untuk memperbesar.";
+    }
+    return;
+  }
   if (hint) {
-    hint.textContent = copy.short;
+    hint.textContent = walking
+      ? "Gunakan tombol W, A, S, D atau tombol panah untuk berjalan."
+      : "Seret untuk memutar. Gulir untuk memperbesar.";
+  }
+  if (hintMove) {
+    hintMove.textContent = "Gunakan tombol W, A, S, dan D, atau tombol panah, untuk berjalan di dalam klinik.";
   }
   if (hintPointer) {
-    hintPointer.textContent = copy.long;
+    hintPointer.textContent = "Seret untuk memutar. Gulir untuk memperbesar. Klik kanan untuk menggeser tampilan.";
   }
 }
 
@@ -75,6 +85,7 @@ function syncDetails(): void {
 }
 
 function setPressed(view: ViewName | null): void {
+  walkButton?.setAttribute("aria-pressed", view === "walk" ? "true" : "false");
   obliqueButton?.setAttribute("aria-pressed", view === "oblique" ? "true" : "false");
   topButton?.setAttribute("aria-pressed", view === "top" ? "true" : "false");
   if (view) {
@@ -82,6 +93,7 @@ function setPressed(view: ViewName | null): void {
   } else {
     delete body.dataset.view;
   }
+  paintHints();
 }
 
 function showFailure(failure: ViewerFailure): void {
@@ -155,8 +167,62 @@ const viewer = createViewer(canvas, {
   onView: (view) => {
     setPressed(view);
     if (announcer) {
-      announcer.textContent = view === "top" ? "Pandangan atas" : "Pandangan miring";
+      announcer.textContent = view === "walk" ? "Mode jelajah" : view === "top" ? "Pandangan atas" : "Pandangan miring";
     }
+  },
+});
+
+function bindJoystick(): void {
+  if (!joystick || !joystickKnob) {
+    return;
+  }
+  const move = (event: PointerEvent) => {
+    const bounds = joystick.getBoundingClientRect();
+    const centerX = bounds.left + bounds.width / 2;
+    const centerY = bounds.top + bounds.height / 2;
+    let offsetX = event.clientX - centerX;
+    let offsetY = event.clientY - centerY;
+    const limit = bounds.width * 0.32;
+    const distance = Math.hypot(offsetX, offsetY) || 1;
+    if (distance > limit) {
+      offsetX = (offsetX / distance) * limit;
+      offsetY = (offsetY / distance) * limit;
+    }
+    joystickKnob.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
+    viewer.setStick(offsetX / limit, -offsetY / limit);
+  };
+  const end = () => {
+    joystickKnob.style.transform = "translate(0px, 0px)";
+    viewer.setStick(0, 0);
+  };
+  joystick.addEventListener("pointerdown", (event) => {
+    joystick.setPointerCapture(event.pointerId);
+    move(event);
+  });
+  joystick.addEventListener("pointermove", (event) => {
+    if (joystick.hasPointerCapture(event.pointerId)) {
+      move(event);
+    }
+  });
+  joystick.addEventListener("pointerup", end);
+  joystick.addEventListener("pointercancel", end);
+}
+
+bindJoystick();
+
+window.addEventListener("clinic-place", (event) => {
+  const detail = (event as CustomEvent<{ x: number; z: number; yaw?: number; view?: ViewName }>).detail;
+  viewer.placeAvatar(detail.x, detail.z, detail.yaw);
+  if (detail.view) {
+    viewer.setView(detail.view);
+  }
+});
+
+Object.assign(window, {
+  __clinic: {
+    pose: () => viewer.getPose(),
+    place: (x: number, z: number, yaw?: number) => viewer.placeAvatar(x, z, yaw),
+    view: (view: ViewName) => viewer.setView(view),
   },
 });
 
@@ -164,7 +230,8 @@ function prefersReduced(): boolean {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-resetButton?.addEventListener("click", () => viewer.setView("oblique"));
+walkButton?.addEventListener("click", () => viewer.setView("walk"));
+resetButton?.addEventListener("click", () => viewer.resetTour());
 obliqueButton?.addEventListener("click", () => viewer.setView("oblique"));
 topButton?.addEventListener("click", () => viewer.setView("top"));
 retry?.addEventListener("click", () => window.location.reload());

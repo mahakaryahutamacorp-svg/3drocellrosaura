@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "node scripts/check-scene.mjs"
+    "test": "node scripts/check-scene.mjs && node --experimental-strip-types scripts/check-walk.ts"
   },
   "dependencies": {
     "@fontsource/fraunces": "^5.2.5",

@@ -11,7 +11,7 @@
     <title>Rosaura Skin Clinic — Pratinjau ruang</title>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
   </head>
-  <body data-state="loading" data-view="oblique">
+  <body data-state="loading" data-view="walk">
     <a class="skip" href="#tampilan">Langsung ke kendali tampilan</a>
     <header class="topbar">
       <div class="brand">
@@ -35,15 +35,19 @@
             <button type="button" id="retry" hidden>Muat ulang</button>
           </div>
         </div>
+        <div id="joystick" class="joystick" aria-hidden="true">
+          <div id="joystick-knob" class="joystick-knob"></div>
+        </div>
       </section>
       <aside class="panel" id="tampilan">
         <p class="lead">
-          Tata letak klinik pada model terbaru. Lobi, ruang konsultasi, dan ruang treatment
-          mengikuti susunan berkas 7 November 2026.
+          Jelajahi lobi, koridor, ruang konsultasi, dan ruang treatment. Tata letak mengikuti
+          model 7 November 2026.
         </p>
         <div class="views" role="group" aria-label="Kendali tampilan">
+          <button type="button" id="walk" aria-pressed="true">Jelajah</button>
           <button type="button" id="reset">Atur ulang</button>
-          <button type="button" id="oblique" aria-pressed="true">Miring</button>
+          <button type="button" id="oblique" aria-pressed="false">Miring</button>
           <button type="button" id="top" aria-pressed="false">Atas</button>
         </div>
         <p class="hint" id="hint"></p>
@@ -51,12 +55,20 @@
           <summary>Tentang model</summary>
           <div class="more-body">
             <section>
+              <h2>Cara berjalan</h2>
+              <ul>
+                <li id="hint-move"></li>
+                <li>Avatar dapat melewati pintu yang terbuka, tetapi tidak menembus dinding atau perabot besar.</li>
+                <li>Dari lobi, pintu ke ruang treatment dapat dilalui. Dinding di belakang logo pada model ini tertutup, jadi ruang konsultasi tidak terhubung dari lobi.</li>
+                <li>Tombol Jelajah mengembalikan kamera di belakang avatar.</li>
+              </ul>
+            </section>
+            <section>
               <h2>Cara melihat</h2>
               <ul>
                 <li id="hint-pointer"></li>
-                <li>Tombol Atur ulang mengembalikan pandangan semula.</li>
-                <li>Tombol Miring menampilkan ruang dari sudut serong. Tombol Atas menampilkan denah dari atas.</li>
-                <li>Pada papan ketik, tombol panah memutar tampilan. Tombol plus memperbesar, dan tombol minus memperkecil.</li>
+                <li>Tombol Atur ulang mengembalikan avatar ke lobi dan menampilkan pandangan miring.</li>
+                <li>Tombol Miring menampilkan seluruh ruang dari sudut serong. Tombol Atas menampilkan denah dari atas.</li>
               </ul>
             </section>
             <section>
@@ -82,7 +94,7 @@
               <p>Model tiga dimensi belum tersedia.</p>
             </section>
             <p class="scope">
-              Halaman ini untuk melihat model: putar, perbesar, dan kembalikan tampilan.
+              Avatar berjalan di dalam ruangan yang sudah ada. Tidak ada tampilan bersama.
             </p>
           </div>
         </details>

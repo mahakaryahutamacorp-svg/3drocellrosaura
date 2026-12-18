@@ -2,6 +2,7 @@ import {
   NeutralToneMapping,
   AmbientLight,
   Box3,
+  Clock,
   Color,
   DirectionalLight,
   HemisphereLight,
@@ -11,6 +12,7 @@ import {
   OrthographicCamera,
   PCFSoftShadowMap,
   PerspectiveCamera,
+  PointLight,
   PMREMGenerator,
   RepeatWrapping,
   Scene,
@@ -27,9 +29,19 @@ import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { applyCatalog } from "./materials";
+import { createAvatar, type AvatarRig } from "./avatar";
+import { createInterior } from "./interior";
+import {
+  collectBlockers,
+  collectFloors,
+  moveAvatar,
+  SPAWN,
+  SURFACE_Y,
+  type Rect,
+} from "./walk-space";
 
 export type ViewerFailure = "webgl" | "model" | "texture" | "context";
-export type ViewName = "oblique" | "top";
+export type ViewName = "walk" | "oblique" | "top";
 
 export interface ViewerHandlers {
   onProgress: (ratio: number | null) => void;
@@ -188,10 +200,30 @@ function shotsFor(box: Box3, aspect: number): { oblique: Shot; top: Shot } {
   return { oblique, top };
 }
 
-export function createViewer(canvas: HTMLCanvasElement, handlers: ViewerHandlers): { dispose: () => void; setView: (view: ViewName) => void } {
+export interface ClinicViewer {
+  setView: (view: ViewName) => void;
+  setStick: (x: number, z: number) => void;
+  placeAvatar: (x: number, z: number, yaw?: number) => void;
+  resetTour: () => void;
+  getPose: () => { x: number; z: number; yaw: number; view: ViewName };
+  dispose: () => void;
+}
+
+function unavailableViewer(): ClinicViewer {
+  return {
+    setView: () => undefined,
+    setStick: () => undefined,
+    placeAvatar: () => undefined,
+    resetTour: () => undefined,
+    getPose: () => ({ x: 0, z: 0, yaw: 0, view: "walk" as ViewName }),
+    dispose: () => undefined,
+  };
+}
+
+export function createViewer(canvas: HTMLCanvasElement, handlers: ViewerHandlers): ClinicViewer {
   if (!supportsWebGL()) {
     handlers.onError("webgl");
-    return { dispose: () => undefined, setView: () => undefined };
+    return unavailableViewer();
   }
 
   let renderer: WebGLRenderer;
@@ -204,7 +236,7 @@ export function createViewer(canvas: HTMLCanvasElement, handlers: ViewerHandlers
     });
   } catch {
     handlers.onError("webgl");
-    return { dispose: () => undefined, setView: () => undefined };
+    return unavailableViewer();
   }
 
   renderer.outputColorSpace = SRGBColorSpace;
@@ -267,7 +299,16 @@ export function createViewer(canvas: HTMLCanvasElement, handlers: ViewerHandlers
   let running = true;
   let disposed = false;
   let followPreset = true;
-  let activeView: ViewName = "oblique";
+  let activeView: ViewName = "walk";
+  const held = new Set<string>();
+  const clock = new Clock();
+  let avatar: AvatarRig | null = null;
+  let floors: Rect[] = [];
+  let blockers: Rect[] = [];
+  let avatarX = SPAWN.x;
+  let avatarZ = SPAWN.z;
+  let stickX = 0;
+  let stickZ = 0;
   let shots = shotsFor(new Box3(new Vector3(-8, -2, -14), new Vector3(8, 3, 8)), 1);
   let tween = 0;
   const abort = new AbortController();
@@ -338,7 +379,7 @@ export function createViewer(canvas: HTMLCanvasElement, handlers: ViewerHandlers
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height, false);
     shots = shotsFor(lastBox ?? new Box3(new Vector3(-8, -2, -14), new Vector3(8, 3, 8)), camera.aspect);
-    if (followPreset && modelReady) {
+    if (followPreset && modelReady && activeView !== "walk") {
       applyShot(shots[activeView], false);
     }
   };
@@ -351,15 +392,66 @@ export function createViewer(canvas: HTMLCanvasElement, handlers: ViewerHandlers
   }
   resize();
 
+  const frameWalkCamera = () => {
+    if (!avatar) {
+      return;
+    }
+    const yaw = avatar.root.rotation.y;
+    const look = avatar.root.position.clone();
+    look.x += Math.sin(yaw) * 2.2;
+    look.y = SURFACE_Y + 0.2;
+    look.z += Math.cos(yaw) * 2.2;
+    const desired = avatar.root.position.clone();
+    desired.x += -Math.sin(yaw) * 1.8;
+    desired.y = SURFACE_Y + 6.1;
+    desired.z += -Math.cos(yaw) * 1.8;
+    const blend = prefersReducedMotion() ? 1 : 0.14;
+    camera.position.lerp(desired, blend);
+    camera.lookAt(look);
+  };
+
   const renderLoop = () => {
     if (!running) {
       return;
     }
     requestAnimationFrame(renderLoop);
+    const delta = Math.min(clock.getDelta(), 0.05);
     if (document.hidden) {
       return;
     }
-    controls.update();
+    if (activeView === "walk" && avatar) {
+      const forward = (held.has("KeyW") || held.has("ArrowUp") ? 1 : 0) - (held.has("KeyS") || held.has("ArrowDown") ? 1 : 0) + stickZ;
+      const strafe = (held.has("KeyD") || held.has("ArrowRight") ? 1 : 0) - (held.has("KeyA") || held.has("ArrowLeft") ? 1 : 0) + stickX;
+      const magnitude = Math.hypot(forward, strafe);
+      const moving = magnitude > 0.08;
+      if (moving) {
+        const scale = Math.min(1, magnitude);
+        const yaw = avatar.root.rotation.y;
+        const nx = forward / magnitude;
+        const nz = strafe / magnitude;
+        const worldX = Math.sin(yaw) * nx + Math.cos(yaw) * nz;
+        const worldZ = Math.cos(yaw) * nx - Math.sin(yaw) * nz;
+        const step = 1.45 * delta * scale;
+        const next = moveAvatar(avatarX, avatarZ, worldX * step, worldZ * step, floors, blockers);
+        avatarX = next.x;
+        avatarZ = next.z;
+        avatar.root.position.set(avatarX, SURFACE_Y, avatarZ);
+        const desiredYaw = Math.atan2(worldX, worldZ);
+        let turn = desiredYaw - avatar.root.rotation.y;
+        while (turn > Math.PI) {
+          turn -= Math.PI * 2;
+        }
+        while (turn < -Math.PI) {
+          turn += Math.PI * 2;
+        }
+        avatar.root.rotation.y += turn * Math.min(1, delta * (prefersReducedMotion() ? 12 : 8));
+      }
+      avatar.update(moving, delta);
+      frameWalkCamera();
+    } else {
+      controls.update();
+      avatar?.update(false, delta);
+    }
     renderer.render(scene, camera);
   };
   renderLoop();
@@ -406,6 +498,11 @@ export function createViewer(canvas: HTMLCanvasElement, handlers: ViewerHandlers
       controls.update();
     };
 
+    if (activeView === "walk" && /^(Key[WASD]|Arrow)/.test(event.code)) {
+      held.add(event.code);
+      event.preventDefault();
+      return;
+    }
     switch (event.key) {
       case "ArrowLeft":
         orbit(-0.08, 0);
@@ -458,7 +555,11 @@ export function createViewer(canvas: HTMLCanvasElement, handlers: ViewerHandlers
     }
     event.preventDefault();
   };
+  const onKeyUp = (event: KeyboardEvent) => {
+    held.delete(event.code);
+  };
   window.addEventListener("keydown", onKey);
+  window.addEventListener("keyup", onKeyUp);
 
   const onContextLost = (event: Event) => {
     event.preventDefault();
@@ -466,14 +567,35 @@ export function createViewer(canvas: HTMLCanvasElement, handlers: ViewerHandlers
   };
   canvas.addEventListener("webglcontextlost", onContextLost);
 
+  function placeAvatar(x: number, z: number, yaw = Math.PI) {
+    avatarX = x;
+    avatarZ = z;
+    if (!avatar) {
+      return;
+    }
+    avatar.root.position.set(x, SURFACE_Y, z);
+    avatar.root.rotation.y = yaw;
+    if (activeView === "walk") {
+      frameWalkCamera();
+    }
+  }
+
   function setView(view: ViewName) {
     activeView = view;
-    followPreset = true;
     cancelAnimationFrame(tween);
-    if (lastBox) {
-      shots = shotsFor(lastBox, camera.aspect);
+    controls.enabled = view !== "walk";
+    camera.fov = view === "walk" ? 50 : 38;
+    camera.updateProjectionMatrix();
+    if (view === "walk") {
+      followPreset = false;
+      frameWalkCamera();
+    } else {
+      followPreset = true;
+      if (lastBox) {
+        shots = shotsFor(lastBox, camera.aspect);
+      }
+      applyShot(shots[view], modelReady);
     }
-    applyShot(shots[view], modelReady);
     handlers.onView(view);
   }
 
@@ -550,11 +672,27 @@ export function createViewer(canvas: HTMLCanvasElement, handlers: ViewerHandlers
       }
 
       applyCatalog(gltf.scene, marble, unmatched);
+      const dressing = createInterior();
+      scene.add(dressing);
+      for (const spot of [
+        [-3.4, 1.5, 0.2],
+        [3.6, 1.7, -7.2],
+        [-4.6, 1.7, -10.8],
+      ] as const) {
+        const lamp = new PointLight(0xffe7c4, 0.45, 8, 2);
+        lamp.position.set(spot[0], spot[1], spot[2]);
+        scene.add(lamp);
+      }
+      floors = collectFloors(gltf.scene);
+      blockers = [...collectBlockers(gltf.scene), ...collectBlockers(dressing)];
+      avatar = createAvatar(prefersReducedMotion());
+      scene.add(avatar.root);
+      placeAvatar(SPAWN.x, SPAWN.z, SPAWN.yaw);
       lastBox = architecturalBox(gltf.scene);
       rememberDistances(lastBox);
       modelReady = true;
       shots = shotsFor(lastBox, camera.aspect);
-      applyShot(shots[activeView], false);
+      setView(activeView);
       handlers.onReady({ unmatched });
     })
     .catch((error: unknown) => {
@@ -567,6 +705,16 @@ export function createViewer(canvas: HTMLCanvasElement, handlers: ViewerHandlers
 
   return {
     setView,
+    setStick(x: number, z: number) {
+      stickX = Math.max(-1, Math.min(1, x));
+      stickZ = Math.max(-1, Math.min(1, z));
+    },
+    placeAvatar,
+    getPose: () => ({ x: avatarX, z: avatarZ, yaw: avatar?.root.rotation.y ?? SPAWN.yaw, view: activeView }),
+    resetTour() {
+      placeAvatar(SPAWN.x, SPAWN.z, SPAWN.yaw);
+      setView("oblique");
+    },
     dispose: () => {
       disposed = true;
       running = false;
@@ -575,6 +723,7 @@ export function createViewer(canvas: HTMLCanvasElement, handlers: ViewerHandlers
       observer.disconnect();
       motionQuery.removeEventListener("change", onMotionChange);
       window.removeEventListener("keydown", onKey);
+      window.removeEventListener("keyup", onKeyUp);
       canvas.removeEventListener("webglcontextlost", onContextLost);
       controls.dispose();
       environment.dispose();

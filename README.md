@@ -29,12 +29,11 @@ Hasil build ada di folder `dist/`. Sajikan folder itu dengan server statis. Memb
 
 ## Kendali
 
-- Seret, atau satu jari, memutar model.
-- Gulir, atau cubitan, memperbesar.
-- Klik kanan, atau dua jari, menggeser tampilan.
-- Tombol Atur ulang dan Miring kembali ke pandangan miring.
-- Tombol Atas melihat denah dari atas.
-- Pada papan ketik, tombol panah memutar tampilan. Tombol plus memperbesar, dan tombol minus memperkecil.
+- Tombol Jelajah menempatkan kamera di belakang avatar.
+- Di komputer, tombol W, A, S, dan D, atau tombol panah, menggerakkan avatar.
+- Di layar sentuh, geser kenop di kiri bawah untuk berjalan.
+- Avatar dapat melewati pintu dan tidak menembus dinding atau perabot besar.
+- Tombol Miring dan Atas menampilkan seluruh ruangan. Tombol Atur ulang mengembalikan avatar ke lobi.
 
 Jika sistem meminta gerakan dikurangi, perpindahan kamera langsung tanpa animasi dan redaman orbit dimatikan.
 

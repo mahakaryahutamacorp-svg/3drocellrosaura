@@ -193,8 +193,41 @@ main {
 
 .views {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
+}
+
+.joystick {
+  display: none;
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  z-index: 2;
+  width: 118px;
+  height: 118px;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(120, 96, 70, 0.4);
+  background: rgba(255, 250, 244, 0.88);
+  touch-action: none;
+  box-shadow: var(--shadow);
+}
+
+.joystick-knob {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+body[data-view="walk"] .joystick {
+  display: grid;
+}
+
+@media (min-width: 960px) and (pointer: fine) {
+  body[data-view="walk"] .joystick {
+    display: none;
+  }
 }
 
 button {
@@ -338,6 +371,10 @@ li + li {
 }
 
 @media (min-width: 960px) {
+  .views {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
   .topbar {
     padding: 18px 28px 12px;
   }
